@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History - AutoSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>AutoSense AI</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/#prediction">Prediction</a>
+        <a href="/#analytics">Analytics</a>
+        <a href="/history">History</a>
+        <a href="/#about">About</a>
+
+    </div>
+
+    <div class="main-content">
+
+        <header>
+            <h1>Prediction History</h1>
+            <p>Previous engine predictions and fault analysis</p>
+        </header>
+
+        <section>
+
+            <h2>Total Predictions: {{ records | length }}</h2>
+
+            {% for record in records %}
+
+            <div class="history-card">
+
+                
+
+<div class="history-header">
+
+    <h2>Prediction #{{ record.id }}</h2>
+
+    <span>{{ record.timestamp }} UTC</span>
+
+    <a href="{{ url_for('download_report', prediction_id=record.id) }}"
+       class="download-btn">
+
+        Download PDF Report
+
+    </a>
+
+</div>
+
+
+                <div class="history-sensors">
+
+                    <p>
+                        Engine RPM:
+                        <strong>{{ record.rpm }}</strong>
+                    </p>
+
+                    <p>
+                        Oil Pressure:
+                        <strong>{{ record.oil_pressure }}</strong>
+                    </p>
+
+                    <p>
+                        Fuel Pressure:
+                        <strong>{{ record.fuel_pressure }}</strong>
+                    </p>
+
+                    <p>
+                        Coolant Pressure:
+                        <strong>{{ record.coolant_pressure }}</strong>
+                    </p>
+
+                    <p>
+                        Oil Temperature:
+                        <strong>{{ record.oil_temp }}</strong>
+                    </p>
+
+                    <p>
+                        Coolant Temperature:
+                        <strong>{{ record.coolant_temp }}</strong>
+                    </p>
+
+                </div>
+
+                <p class="ml-prediction">
+                    ML Prediction: Class {{ record.prediction }}
+                </p>
+
+                {% if record.faults is none %}
+
+                <p class="diagnostic-note">
+                    Fault analysis was not recorded
+                    for this older prediction.
+                </p>
+
+                {% elif record.faults %}
+
+                <h3 class="fault-heading">
+
+                    {{ record.faults | length }}
+                    Potential Issue(s) Detected
+
+                </h3>
+
+                {% for fault in record.faults %}
+
+                <div class="fault-card">
+
+                    <h3>{{ fault.system }}</h3>
+
+                    <p>
+                        <strong>Possible Fault:</strong>
+                        {{ fault.fault }}
+                    </p>
+
+                    <p>
+                        <strong>Sensor Value:</strong>
+                        {{ fault.value }}
+                    </p>
+
+                    <p>
+                        <strong>Reason:</strong>
+                        {{ fault.reason }}
+                    </p>
+
+                    <p>
+                        <strong>Suggestion:</strong>
+                        {{ fault.suggestion }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+                {% else %}
+
+                <div class="normal-card">
+
+                    No unusual sensor readings detected.
+
+                </div>
+
+                {% endif %}
+
+                <p class="diagnostic-note">
+                    Statistical analysis only.
+                    Not a confirmed mechanical diagnosis.
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <p>No prediction records available.</p>
+
+            {% endfor %}
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

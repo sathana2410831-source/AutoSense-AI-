@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoSense AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>AutoSense AI</h2>
+        <p>Vehicle Intelligence System</p>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#prediction">Prediction</a>
+            <a href="#analytics">Analytics</a>
+            <a href="/history">History</a>
+            <a href="#about">About</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header id="dashboard">
+            <h1>Engine Monitoring Dashboard</h1>
+            <p>AI-Based Vehicle Fault Detection System</p>
+        </header>
+
+        <!-- Prediction Section -->
+        <section id="prediction" class="panel">
+
+            <h2>Engine Sensor Parameters</h2>
+            <p>Enter the sensor readings to predict engine condition.</p>
+
+            <form action="/predict" method="POST" id="predictionForm">
+
+                <div class="sensor-grid">
+
+                    <div class="sensor-card">
+                        <label>Engine RPM</label>
+                        <input type="number" name="rpm"
+                               placeholder="Enter RPM" step="any" required>
+                    </div>
+
+                    <div class="sensor-card">
+                        <label>Lub Oil Pressure</label>
+                        <input type="number" name="oil_pressure"
+                               placeholder="Enter oil pressure" step="any" required>
+                    </div>
+
+                    <div class="sensor-card">
+                        <label>Fuel Pressure</label>
+                        <input type="number" name="fuel_pressure"
+                               placeholder="Enter fuel pressure" step="any" required>
+                    </div>
+
+                    <div class="sensor-card">
+                        <label>Coolant Pressure</label>
+                        <input type="number" name="coolant_pressure"
+                               placeholder="Enter coolant pressure" step="any" required>
+                    </div>
+
+                    <div class="sensor-card">
+                        <label>Lub Oil Temperature</label>
+                        <input type="number" name="oil_temp"
+                               placeholder="Enter oil temperature" step="any" required>
+                    </div>
+
+                    <div class="sensor-card">
+                        <label>Coolant Temperature</label>
+                        <input type="number" name="coolant_temp"
+                               placeholder="Enter coolant temperature" step="any" required>
+                    </div>
+
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" id="predictBtn">
+                        Predict Engine Condition
+                    </button>
+
+                    <button type="button" id="sampleBtn">
+                        Load Sample Values
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+                        Reset
+                    </button>
+                </div>
+
+            </form>
+
+            
+{% if result %}
+
+<div class="result-card" id="result">
+
+    <h2>Engine Fault Analysis</h2>
+
+    <p>{{ result }}</p>
+
+    {% if prediction is defined %}
+
+    <p class="ml-prediction">
+        ML Prediction: Class {{ prediction }}
+    </p>
+
+    {% endif %}
+
+    {% if faults is defined %}
+
+        {% if faults %}
+
+        <h3 class="fault-heading">
+            {{ faults | length }} Potential Issue(s) Detected
+        </h3>
+
+        {% for fault in faults %}
+
+        <div class="fault-card">
+
+            <h3>{{ fault.system }}</h3>
+
+            <p>
+                <strong>Possible Fault:</strong>
+                {{ fault.fault }}
+            </p>
+
+            <p>
+                <strong>Sensor Value:</strong>
+                {{ fault.value }}
+            </p>
+
+            <p>
+                <strong>Reason:</strong>
+                {{ fault.reason }}
+            </p>
+
+            <p>
+                <strong>Suggestion:</strong>
+                {{ fault.suggestion }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="normal-card">
+            All sensor readings are within the
+            dataset reference ranges.
+        </div>
+
+        {% endif %}
+
+        <p class="diagnostic-note">
+            Statistical sensor analysis only.
+            Not a confirmed mechanical diagnosis.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="panel">
+
+            <h2>Model Analytics</h2>
+
+            <div class="graph-grid">
+
+                <div class="graph-card">
+                    <h3>Model Comparison</h3>
+                    <img src="{{ url_for('static', filename='graphs/model_comparison.png') }}"
+                         alt="Model Comparison">
+                </div>
+
+                <div class="graph-card">
+                    <h3>Confusion Matrix</h3>
+                    <img src="{{ url_for('static', filename='graphs/best_model_cm.png') }}"
+                         alt="Confusion Matrix">
+                </div>
+
+                <div class="graph-card">
+                    <h3>Feature Importance</h3>
+                    <img src="{{ url_for('static', filename='graphs/feature_importance.png') }}"
+                         alt="Random Forest Feature Importance">
+                    <p>Baseline Random Forest</p>
+                </div>
+
+                <div class="graph-card">
+                    <h3>Correlation Heatmap</h3>
+                    <img src="{{ url_for('static', filename='graphs/correlation_heatmap.png') }}"
+                         alt="Correlation Heatmap">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="panel">
+
+            <h2>About AutoSense AI</h2>
+
+            <p>
+                AutoSense AI is a machine learning project
+                that predicts engine conditions using six
+                vehicle sensor parameters.
+            </p>
+
+            <p>
+                The system uses Decision Tree, Random Forest
+                and model optimisation techniques.
+            </p>
+
+            <p>
+                Educational prototype — not a validated
+                vehicle diagnostic system.
+            </p>
+
+        </section>
+
+        <footer>
+            AutoSense AI | Intelligent Vehicle Fault Detection
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+
