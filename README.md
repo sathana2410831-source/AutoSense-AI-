@@ -104,3 +104,20 @@ This system is an educational prototype and is not intended to replace professio
 
 **sathana2410831-source**
 
+## Project Screenshots
+
+### 1. AutoSense AI Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### 2. Engine Fault Detection
+
+![Fault Detection](screenshots/prediction.png)
+
+### 3. Prediction History
+
+![Prediction History](screenshots/history.png)
+
+### 4. Downloadable PDF Report
+
+![PDF Report](screenshots/report.png)
